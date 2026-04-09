@@ -1,0 +1,87 @@
+﻿@inject ILotteryService LotteryService
+@implements IDisposable
+
+<div class="history-card">
+    <h3 class="card-title">📋 Past Rounds</h3>
+
+    @if (!completedRounds.Any())
+    {
+        <p class="history-empty">No completed rounds yet. Check back after the first drawing!</p>
+    }
+    else
+    {
+        @foreach (var round in completedRounds)
+        {
+            <div class="history-round">
+                <div class="history-round-header" @onclick="() => ToggleRound(round.RoundId)">
+                    <span class="history-round-title">
+                        Round #@round.RoundId
+                    </span>
+                    <span class="history-round-info">
+                        @round.TotalTickets tickets · @round.PrizePoolBtc.ToString("F4") BTC
+                    </span>
+                    <span class="history-toggle">@(expandedRounds.Contains(round.RoundId) ? "▲" : "▼")</span>
+                </div>
+
+                @if (expandedRounds.Contains(round.RoundId))
+                {
+                    <div class="history-round-details">
+                        @foreach (var winner in round.Winners)
+                        {
+                            <div class="history-winner">
+                                <span class="history-winner-badge">
+                                    @(winner.IsMainWinner ? "🥇" : "🎉")
+                                </span>
+                                <span class="history-winner-address" title="@winner.WalletAddress">
+                                    @ShortenAddress(winner.WalletAddress)
+                                </span>
+                                <span class="history-winner-prize">
+                                    @winner.PrizeBtc.ToString("F4") BTC
+                                </span>
+                            </div>
+                        }
+                        @if (!round.Winners.Any())
+                        {
+                            <span class="history-no-winners">No winners (no tickets sold)</span>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private List<Models.LotteryRound> completedRounds = new();
+    private HashSet<int> expandedRounds = new();
+
+    protected override void OnInitialized()
+    {
+        LotteryService.OnStateChanged += HandleStateChanged;
+        completedRounds = LotteryService.GetCompletedRounds();
+    }
+
+    private void ToggleRound(int roundId)
+    {
+        if (!expandedRounds.Remove(roundId))
+            expandedRounds.Add(roundId);
+    }
+
+    private async void HandleStateChanged()
+    {
+        completedRounds = LotteryService.GetCompletedRounds();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private string ShortenAddress(string address)
+    {
+        if (string.IsNullOrEmpty(address) || address.Length < 12)
+            return address;
+        return $"{address.Substring(0, 8)}...{address.Substring(address.Length - 4)}";
+    }
+
+    public void Dispose()
+    {
+        LotteryService.OnStateChanged -= HandleStateChanged;
+    }
+}

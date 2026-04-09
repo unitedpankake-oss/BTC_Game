@@ -1,0 +1,88 @@
+﻿@page "/"
+@inject ILotteryService LotteryService
+@inject WalletService WalletService
+@implements IDisposable
+
+<PageTitle>Bitcoin Lottery</PageTitle>
+
+@if (currentRound.IsDrawing)
+{
+    <div class="drawing-overlay">
+        <div class="drawing-content">
+            <div class="drawing-spinner"></div>
+            <h2>Drawing Winner...</h2>
+            <p>Please wait while we select the lucky winner(s)!</p>
+        </div>
+    </div>
+}
+
+<div class="lottery-content @(currentRound.IsDrawing ? "locked" : "")">
+    <section class="chest-section">
+        <TicketChest TotalTickets="@currentRound.TotalTickets" />
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-card">
+            <span class="stat-label">🎫 Tickets Sold</span>
+            <span class="stat-value">@currentRound.TotalTickets</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">💰 Prize Pool</span>
+            <span class="stat-value">@currentRound.PrizePoolBtc.ToString("F4") BTC</span>
+        </div>
+        <CountdownTimer EndDateUtc="@currentRound.EndDateUtc" />
+    </section>
+
+    <section class="action-section">
+        <div class="action-grid">
+            <BuyTickets />
+            <GameRules TotalTickets="@currentRound.TotalTickets" />
+        </div>
+    </section>
+
+    <LotteryHistory />
+</div>
+
+@if (showWinnerModal && latestCompletedRound != null)
+{
+    <WinnerModal Round="@latestCompletedRound" OnDismiss="@DismissWinnerModal" />
+}
+
+@code {
+    private LotteryRound currentRound = new();
+    private LotteryRound? latestCompletedRound;
+    private bool showWinnerModal;
+    private int lastShownRoundId;
+
+    protected override void OnInitialized()
+    {
+        currentRound = LotteryService.GetCurrentRound();
+        LotteryService.OnStateChanged += HandleStateChanged;
+    }
+
+    private async void HandleStateChanged()
+    {
+        currentRound = LotteryService.GetCurrentRound();
+
+        var completed = LotteryService.GetCompletedRounds();
+        if (completed.Any() && completed[0].RoundId != lastShownRoundId)
+        {
+            latestCompletedRound = completed[0];
+            showWinnerModal = true;
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void DismissWinnerModal()
+    {
+        showWinnerModal = false;
+        if (latestCompletedRound != null)
+            lastShownRoundId = latestCompletedRound.RoundId;
+    }
+
+    public void Dispose()
+    {
+        LotteryService.OnStateChanged -= HandleStateChanged;
+    }
+}

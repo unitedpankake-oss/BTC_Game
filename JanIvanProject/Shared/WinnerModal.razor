@@ -1,0 +1,56 @@
+﻿@using JanIvanProject.Models
+
+<div class="winner-modal-overlay" @onclick="OnDismiss">
+    <div class="winner-modal" @onclick:stopPropagation="true">
+        <button class="modal-close" @onclick="OnDismiss">✕</button>
+
+        <div class="modal-header-section">
+            <div class="trophy-icon">🏆</div>
+            <h2 class="modal-title">Round #@Round.RoundId Results</h2>
+            <p class="modal-subtitle">
+                @Round.TotalTickets tickets · @Round.PrizePoolBtc.ToString("F4") BTC prize pool
+            </p>
+        </div>
+
+        @if (Round.Winners.Any())
+        {
+            <div class="winners-list">
+                @foreach (var winner in Round.Winners)
+                {
+                    <div class="winner-entry @(winner.IsMainWinner ? "main-winner" : "additional-winner")">
+                        <div class="winner-badge">
+                            @(winner.IsMainWinner ? "🥇 Main Winner" : "🎉 Winner")
+                        </div>
+                        <div class="winner-address" title="@winner.WalletAddress">
+                            @ShortenAddress(winner.WalletAddress)
+                        </div>
+                        <div class="winner-prize">
+                            @winner.PrizeBtc.ToString("F4") BTC
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="no-winners">No tickets were sold this round.</p>
+        }
+
+        <button class="btn-modal-dismiss" @onclick="OnDismiss">Close</button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public LotteryRound Round { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback OnDismiss { get; set; }
+
+    private string ShortenAddress(string address)
+    {
+        if (string.IsNullOrEmpty(address) || address.Length < 12)
+            return address;
+        return $"{address.Substring(0, 8)}...{address.Substring(address.Length - 4)}";
+    }
+}

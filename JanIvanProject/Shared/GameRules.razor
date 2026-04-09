@@ -1,0 +1,86 @@
+﻿<div class="game-rules-card">
+    <h3 class="card-title">📜 Game Rules</h3>
+
+    <div class="rule-item">
+        <span class="rule-icon">🎫</span>
+        <span>Each wallet can buy <strong>1–5 tickets</strong> per month</span>
+    </div>
+    <div class="rule-item">
+        <span class="rule-icon">💰</span>
+        <span>Ticket price: <strong>0.001 BTC</strong></span>
+    </div>
+    <div class="rule-item">
+        <span class="rule-icon">⏰</span>
+        <span>Drawing occurs at the end of each month</span>
+    </div>
+
+    <div class="rules-divider"></div>
+
+    <h4 class="rules-subtitle">Prize Distribution</h4>
+
+    @if (TotalTickets < 500)
+    {
+        <div class="prize-tier active-tier">
+            <div class="tier-header">
+                <span class="tier-badge current">Current Rules</span>
+                <span class="tier-condition">&lt; 500 tickets</span>
+            </div>
+            <div class="tier-detail">
+                <span class="tier-icon">🏆</span>
+                <span><strong>1 Winner</strong> receives <strong>95%</strong> of the prize pool</span>
+            </div>
+            <div class="tier-detail">
+                <span class="tier-icon">🏦</span>
+                <span><strong>5%</strong> goes to the treasury</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="prize-tier active-tier">
+            <div class="tier-header">
+                <span class="tier-badge current">Current Rules</span>
+                <span class="tier-condition">≥ 500 tickets</span>
+            </div>
+            <div class="tier-detail">
+                <span class="tier-icon">🏆</span>
+                <span><strong>Main Winner</strong> receives <strong>70%</strong></span>
+            </div>
+            <div class="tier-detail">
+                <span class="tier-icon">🎉</span>
+                <span><strong>@additionalWinners additional winner@(additionalWinners != 1 ? "s" : "")</strong> share <strong>25%</strong></span>
+            </div>
+            <div class="tier-detail">
+                <span class="tier-icon">🏦</span>
+                <span><strong>5%</strong> goes to the treasury</span>
+            </div>
+        </div>
+    }
+
+    @if (TotalTickets < 500)
+    {
+        <div class="prize-tier future-tier">
+            <div class="tier-header">
+                <span class="tier-badge future">At 500+ tickets</span>
+            </div>
+            <div class="tier-detail muted">
+                <span class="tier-icon">🏆</span>
+                <span>Main Winner: 70% · Additional winners share 25% · Treasury: 5%</span>
+            </div>
+        </div>
+    }
+
+    <div class="ticket-progress">
+        <span class="progress-label">@TotalTickets / 500 tickets to unlock multi-winner mode</span>
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" style="width: @(Math.Min(100, TotalTickets * 100.0 / 500).ToString("F1", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int TotalTickets { get; set; }
+
+    private int additionalWinners => Math.Max(1, TotalTickets / 500);
+}

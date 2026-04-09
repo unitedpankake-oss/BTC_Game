@@ -1,0 +1,52 @@
+﻿@implements IDisposable
+
+<div class="countdown-card">
+    <span class="stat-label">⏰ Time Remaining</span>
+    @if (timeRemaining.TotalSeconds <= 0)
+    {
+        <span class="stat-value countdown-expired">Round Ended</span>
+    }
+    else
+    {
+        <span class="stat-value countdown-value">
+            @if (timeRemaining.Days > 0)
+            {
+                <span class="countdown-segment">@timeRemaining.Days<small>d</small></span>
+            }
+            <span class="countdown-segment">@timeRemaining.Hours.ToString("D2")<small>h</small></span>
+            <span class="countdown-segment">@timeRemaining.Minutes.ToString("D2")<small>m</small></span>
+            <span class="countdown-segment">@timeRemaining.Seconds.ToString("D2")<small>s</small></span>
+        </span>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public DateTime EndDateUtc { get; set; }
+
+    private TimeSpan timeRemaining;
+    private System.Threading.Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        UpdateTimeRemaining();
+        _timer = new System.Threading.Timer(TimerTick, null, 0, 1000);
+    }
+
+    private void UpdateTimeRemaining()
+    {
+        var remaining = EndDateUtc - DateTime.UtcNow;
+        timeRemaining = remaining.TotalSeconds > 0 ? remaining : TimeSpan.Zero;
+    }
+
+    private async void TimerTick(object? state)
+    {
+        UpdateTimeRemaining();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+    }
+}

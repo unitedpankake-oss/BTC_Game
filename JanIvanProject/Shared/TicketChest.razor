@@ -1,0 +1,44 @@
+﻿<div class="chest-container">
+    <div class="chest-glow" style="transform: scale(@GetGlowScale().ToString("F2", System.Globalization.CultureInfo.InvariantCulture))"></div>
+    <div class="chest-wrapper" style="transform: scale(@GetChestScale().ToString("F2", System.Globalization.CultureInfo.InvariantCulture))">
+        <div class="chest">
+            <div class="chest-lid">
+                <div class="chest-lid-top"></div>
+                <div class="chest-lid-front"></div>
+            </div>
+            <div class="chest-body">
+                <div class="chest-lock">₿</div>
+                <div class="chest-stripe"></div>
+            </div>
+        </div>
+    </div>
+    <div class="chest-label">Ticket Chest</div>
+    <div class="chest-ticket-count">
+        @if (TotalTickets > 0)
+        {
+            <span class="chest-count-number">@TotalTickets</span>
+            <span class="chest-count-text">ticket@(TotalTickets != 1 ? "s" : "") inside</span>
+        }
+        else
+        {
+            <span class="chest-count-text">No tickets yet — be the first!</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int TotalTickets { get; set; }
+
+    private double GetChestScale()
+    {
+        var scale = 1.0 + Math.Min(TotalTickets / 1000.0, 0.5);
+        return scale;
+    }
+
+    private double GetGlowScale()
+    {
+        var scale = 0.8 + Math.Min(TotalTickets / 500.0, 0.8);
+        return scale;
+    }
+}

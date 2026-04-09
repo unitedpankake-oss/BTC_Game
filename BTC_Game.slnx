@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="JanIvanProject.Api/JanIvanProject.Api.csproj" />
+  <Project Path="JanIvanProject/JanIvanProject.csproj" />
+</Solution>

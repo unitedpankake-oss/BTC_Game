@@ -1,0 +1,69 @@
+﻿@inject ILotteryService LotteryService
+@inject WalletService WalletService
+@implements IDisposable
+
+<div class="wallet-panel">
+    @if (WalletService.IsConnected)
+    {
+        <div class="wallet-info">
+            <span class="wallet-balance">@balance.ToString("F4") BTC</span>
+            <span class="wallet-address" title="@WalletService.WalletAddress">
+                @WalletService.GetShortenedAddress()
+            </span>
+            <button class="btn-wallet btn-disconnect" @onclick="Disconnect">Disconnect</button>
+        </div>
+    }
+    else
+    {
+        <button class="btn-wallet btn-connect" @onclick="Connect">
+            <span class="wallet-icon">🔗</span> Connect Wallet
+        </button>
+    }
+</div>
+
+@code {
+    private decimal balance;
+
+    protected override void OnInitialized()
+    {
+        WalletService.OnWalletChanged += HandleWalletChanged;
+        LotteryService.OnStateChanged += HandleStateChanged;
+        RefreshBalance();
+    }
+
+    private void Connect()
+    {
+        WalletService.ConnectWallet();
+        RefreshBalance();
+    }
+
+    private void Disconnect()
+    {
+        WalletService.DisconnectWallet();
+        balance = 0m;
+    }
+
+    private void RefreshBalance()
+    {
+        if (WalletService.IsConnected)
+            balance = LotteryService.GetWalletBalance(WalletService.WalletAddress);
+    }
+
+    private async void HandleWalletChanged()
+    {
+        RefreshBalance();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async void HandleStateChanged()
+    {
+        RefreshBalance();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        WalletService.OnWalletChanged -= HandleWalletChanged;
+        LotteryService.OnStateChanged -= HandleStateChanged;
+    }
+}

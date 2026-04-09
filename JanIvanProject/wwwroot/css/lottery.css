@@ -1,0 +1,957 @@
+/* ===== Bitcoin Lottery Theme ===== */
+:root {
+    --lot-bg: #0a0e17;
+    --lot-bg-gradient: linear-gradient(135deg, #0a0e17 0%, #111827 50%, #0a0e17 100%);
+    --lot-card-bg: rgba(255, 255, 255, 0.04);
+    --lot-card-border: rgba(255, 255, 255, 0.08);
+    --lot-card-hover: rgba(255, 255, 255, 0.07);
+    --lot-gold: #f7931a;
+    --lot-gold-light: #ffd700;
+    --lot-gold-glow: rgba(247, 147, 26, 0.3);
+    --lot-text: #e8e8e8;
+    --lot-text-muted: #6b7280;
+    --lot-success: #10b981;
+    --lot-danger: #ef4444;
+    --lot-warning: #f59e0b;
+    --lot-accent: #3b82f6;
+    --lot-radius: 12px;
+}
+
+/* ===== Layout ===== */
+.lottery-app {
+    min-height: 100vh;
+    background: var(--lot-bg-gradient);
+    color: var(--lot-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.lottery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lot-card-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.lottery-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.lottery-logo {
+    font-size: 1.8rem;
+    color: var(--lot-gold);
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--lot-gold), var(--lot-gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lottery-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--lot-gold), var(--lot-gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lottery-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* ===== Wallet Panel ===== */
+.wallet-panel {
+    display: flex;
+    align-items: center;
+}
+
+.wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--lot-card-bg);
+    border: 1px solid var(--lot-card-border);
+    border-radius: 50px;
+    padding: 0.4rem 0.6rem 0.4rem 1rem;
+}
+
+.wallet-balance {
+    color: var(--lot-gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.wallet-address {
+    color: var(--lot-text-muted);
+    font-size: 0.85rem;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-wallet {
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-connect {
+    background: linear-gradient(135deg, var(--lot-gold), #e8850f);
+    color: #000;
+}
+
+.btn-connect:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px var(--lot-gold-glow);
+}
+
+.btn-disconnect {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--lot-text-muted);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+}
+
+.btn-disconnect:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--lot-danger);
+}
+
+.wallet-icon {
+    margin-right: 0.3rem;
+}
+
+/* ===== Ticket Chest ===== */
+.chest-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+}
+
+.chest-wrapper {
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+}
+
+.chest-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250px;
+    height: 250px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--lot-gold-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: chestPulse 3s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes chestPulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.chest {
+    position: relative;
+    width: 180px;
+    height: 150px;
+}
+
+.chest-lid {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 190px;
+    z-index: 2;
+}
+
+.chest-lid-top {
+    height: 30px;
+    background: linear-gradient(180deg, #c9873a, #a0692e);
+    border-radius: 16px 16px 0 0;
+    border: 2px solid #daa520;
+    border-bottom: none;
+}
+
+.chest-lid-front {
+    height: 25px;
+    background: linear-gradient(180deg, #b8762f, #8b5e25);
+    border-left: 2px solid #daa520;
+    border-right: 2px solid #daa520;
+}
+
+.chest-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 180px;
+    height: 95px;
+    background: linear-gradient(180deg, #8b5e25, #6b4520);
+    border: 2px solid #daa520;
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chest-lock {
+    font-size: 2rem;
+    color: var(--lot-gold-light);
+    text-shadow: 0 0 10px var(--lot-gold-glow);
+    z-index: 3;
+    font-weight: bold;
+    animation: lockGlow 2s ease-in-out infinite;
+}
+
+@keyframes lockGlow {
+    0%, 100% { text-shadow: 0 0 10px var(--lot-gold-glow); }
+    50% { text-shadow: 0 0 25px var(--lot-gold), 0 0 50px var(--lot-gold-glow); }
+}
+
+.chest-stripe {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(218, 165, 32, 0.3), rgba(218, 165, 32, 0.15));
+    border-left: 1px solid rgba(218, 165, 32, 0.4);
+    border-right: 1px solid rgba(218, 165, 32, 0.4);
+}
+
+.chest-label {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--lot-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+.chest-ticket-count {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    z-index: 2;
+}
+
+.chest-count-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--lot-gold-light);
+}
+
+.chest-count-text {
+    color: var(--lot-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ===== Stats Section ===== */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card,
+.countdown-card {
+    background: var(--lot-card-bg);
+    border: 1px solid var(--lot-card-border);
+    border-radius: var(--lot-radius);
+    padding: 1.2rem;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.stat-card:hover,
+.countdown-card:hover {
+    background: var(--lot-card-hover);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--lot-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--lot-text);
+}
+
+/* ===== Countdown ===== */
+.countdown-value {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.countdown-segment {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--lot-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-segment small {
+    font-size: 0.75rem;
+    color: var(--lot-text-muted);
+    font-weight: 400;
+    margin-left: 1px;
+}
+
+.countdown-expired {
+    color: var(--lot-danger);
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ===== Action Section ===== */
+.action-section {
+    margin-bottom: 2rem;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* ===== Buy Tickets Card ===== */
+.buy-tickets-card,
+.game-rules-card,
+.history-card {
+    background: var(--lot-card-bg);
+    border: 1px solid var(--lot-card-border);
+    border-radius: var(--lot-radius);
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    color: var(--lot-text);
+}
+
+.buy-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.buy-stat {
+    font-size: 0.9rem;
+    color: var(--lot-text-muted);
+}
+
+.buy-stat strong {
+    color: var(--lot-text);
+}
+
+.buy-message {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.buy-message.muted {
+    color: var(--lot-text-muted);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.buy-message.warning {
+    color: var(--lot-warning);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.ticket-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.selector-label {
+    font-size: 0.9rem;
+    color: var(--lot-text-muted);
+}
+
+.ticket-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-ticket-count {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--lot-card-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--lot-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-ticket-count:hover {
+    border-color: var(--lot-gold);
+    color: var(--lot-gold);
+}
+
+.btn-ticket-count.active {
+    border-color: var(--lot-gold);
+    background: rgba(247, 147, 26, 0.15);
+    color: var(--lot-gold);
+    box-shadow: 0 0 10px rgba(247, 147, 26, 0.2);
+}
+
+.buy-cost {
+    font-size: 0.9rem;
+    color: var(--lot-text-muted);
+}
+
+.buy-cost strong {
+    color: var(--lot-gold);
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--lot-gold), #e8850f);
+    color: #000;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.3rem;
+}
+
+.btn-buy:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px var(--lot-gold-glow);
+}
+
+.btn-buy:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.buy-result {
+    margin-top: 0.8rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.buy-result.success {
+    color: var(--lot-success);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.buy-result.error {
+    color: var(--lot-danger);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ===== Game Rules Card ===== */
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--lot-text-muted);
+}
+
+.rule-item strong {
+    color: var(--lot-text);
+}
+
+.rule-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.rules-divider {
+    height: 1px;
+    background: var(--lot-card-border);
+    margin: 1rem 0;
+}
+
+.rules-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.8rem;
+    color: var(--lot-gold);
+}
+
+.prize-tier {
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.active-tier {
+    background: rgba(247, 147, 26, 0.06);
+    border: 1px solid rgba(247, 147, 26, 0.15);
+}
+
+.future-tier {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--lot-card-border);
+}
+
+.tier-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.tier-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tier-badge.current {
+    background: rgba(247, 147, 26, 0.2);
+    color: var(--lot-gold);
+}
+
+.tier-badge.future {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--lot-text-muted);
+}
+
+.tier-condition {
+    font-size: 0.8rem;
+    color: var(--lot-text-muted);
+}
+
+.tier-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    font-size: 0.85rem;
+    color: var(--lot-text-muted);
+}
+
+.tier-detail strong {
+    color: var(--lot-text);
+}
+
+.tier-detail.muted {
+    opacity: 0.6;
+}
+
+.tier-icon {
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.ticket-progress {
+    margin-top: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    color: var(--lot-text-muted);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.progress-bar-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lot-gold), var(--lot-gold-light));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    min-width: 0;
+}
+
+/* ===== Drawing Overlay ===== */
+.drawing-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.drawing-content {
+    text-align: center;
+}
+
+.drawing-spinner {
+    width: 80px;
+    height: 80px;
+    border: 4px solid rgba(247, 147, 26, 0.2);
+    border-top-color: var(--lot-gold);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.drawing-content h2 {
+    font-size: 2rem;
+    color: var(--lot-gold);
+    margin: 0 0 0.5rem;
+}
+
+.drawing-content p {
+    color: var(--lot-text-muted);
+    font-size: 1.1rem;
+}
+
+.lottery-content.locked {
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+/* ===== Winner Modal ===== */
+.winner-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.winner-modal {
+    background: linear-gradient(135deg, #1a1f2e, #141824);
+    border: 1px solid var(--lot-card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    animation: modalSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlide {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--lot-text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--lot-text);
+}
+
+.modal-header-section {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.trophy-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+    color: var(--lot-gold);
+}
+
+.modal-subtitle {
+    font-size: 0.9rem;
+    color: var(--lot-text-muted);
+    margin: 0;
+}
+
+.winners-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.winner-entry {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--lot-card-border);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.winner-entry.main-winner {
+    border-color: rgba(247, 147, 26, 0.3);
+    background: rgba(247, 147, 26, 0.06);
+}
+
+.winner-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.main-winner .winner-badge {
+    color: var(--lot-gold);
+}
+
+.additional-winner .winner-badge {
+    color: var(--lot-success);
+}
+
+.winner-address {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--lot-text-muted);
+}
+
+.winner-prize {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--lot-gold-light);
+}
+
+.no-winners {
+    text-align: center;
+    color: var(--lot-text-muted);
+    padding: 1rem;
+}
+
+.btn-modal-dismiss {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--lot-card-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--lot-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-modal-dismiss:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== History Card ===== */
+.history-card {
+    margin-top: 2rem;
+}
+
+.history-empty {
+    color: var(--lot-text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+    margin: 0;
+}
+
+.history-round {
+    border: 1px solid var(--lot-card-border);
+    border-radius: 10px;
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+}
+
+.history-round-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.history-round-header:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.history-round-title {
+    font-weight: 600;
+    color: var(--lot-text);
+    font-size: 0.95rem;
+}
+
+.history-round-info {
+    color: var(--lot-text-muted);
+    font-size: 0.85rem;
+    flex: 1;
+}
+
+.history-toggle {
+    color: var(--lot-text-muted);
+    font-size: 0.8rem;
+}
+
+.history-round-details {
+    border-top: 1px solid var(--lot-card-border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-winner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+}
+
+.history-winner-badge {
+    font-size: 1rem;
+}
+
+.history-winner-address {
+    font-family: 'Courier New', monospace;
+    color: var(--lot-text-muted);
+    flex: 1;
+}
+
+.history-winner-prize {
+    font-weight: 600;
+    color: var(--lot-gold);
+}
+
+.history-no-winners {
+    color: var(--lot-text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .lottery-header {
+        padding: 0.8rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .lottery-main {
+        padding: 1rem;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-info {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .chest-wrapper {
+        transform: scale(0.85) !important;
+    }
+
+    .countdown-value {
+        font-size: 1.2rem;
+    }
+
+    .winner-modal {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .lottery-brand {
+        gap: 0.5rem;
+    }
+
+    .lottery-title {
+        font-size: 1.1rem;
+    }
+
+    .wallet-address {
+        display: none;
+    }
+
+    .ticket-buttons {
+        flex-wrap: wrap;
+    }
+
+    .history-round-header {
+        flex-wrap: wrap;
+    }
+}
